@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://nvvw5oxkew23"]
+
+[ext_resource type="Script" uid="uid://hnyoxs03r04m" path="res://scens/projectailes/laser.gd" id="1_8e6ne"]
+[ext_resource type="Texture2D" uid="uid://bcokuscsiyw72" path="res://graphics/projectiles/blue.png" id="1_8q3b3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8e6ne"]
+height = 112.0
+
+[node name="laser" type="Area2D" unique_id=985203579]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_8e6ne")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=812903348]
+position = Vector2(78, -1)
+rotation = 1.5707964
+texture = ExtResource("1_8q3b3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=143089597]
+position = Vector2(107, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_8e6ne")

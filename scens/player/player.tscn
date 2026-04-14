@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://suhxvruy6bqu"]
+
+[ext_resource type="Texture2D" uid="uid://2n5mfldwcme8" path="res://graphics/player/player.png" id="1_hhigv"]
+[ext_resource type="Script" uid="uid://b2vu8bys5awdi" path="res://scens/player/player.gd" id="1_mb8n0"]
+[ext_resource type="Texture2D" uid="uid://cfcdcsahx0xar" path="res://graphics/decals/white.png" id="2_2rnrn"]
+
+[sub_resource type="Gradient" id="Gradient_2rnrn"]
+colors = PackedColorArray(0.58703566, 0.72250867, 1, 1, 0.43027765, 0.5148272, 0.96838945, 0.9529412)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xyggg"]
+gradient = SubResource("Gradient_2rnrn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xyggg"]
+lifetime_randomness = 0.03
+particle_flag_disable_z = true
+spread = 60.0
+initial_velocity_min = 40.0
+initial_velocity_max = 65.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.29999998
+scale_max = 0.9
+color_ramp = SubResource("GradientTexture1D_xyggg")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mb8n0"]
+radius = 57.0
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_2rnrn"]
+polygon = PackedVector2Array(-11, -58, 8, -63, 28, -58, 43, -31, 59, -26, 70, -16, 92, -10, 118, 0, 127, 7, 127, 29, 87, 51, 57, 49, 56, 40, 19, 44, 1, 57, -35, 56, -43, 40, -49, 42, -60, 18, -64, 2, -64, -17, -60, -32, -50, -46, -28, -56, -13, -62)
+
+[node name="player" type="CharacterBody2D" unique_id=1427490670]
+collision_mask = 30
+script = ExtResource("1_mb8n0")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=142869271]
+position = Vector2(127, 20)
+emitting = false
+texture = ExtResource("2_2rnrn")
+lifetime = 0.8
+one_shot = true
+speed_scale = 6.07
+process_material = SubResource("ParticleProcessMaterial_xyggg")
+
+[node name="playerimage" type="Sprite2D" parent="." unique_id=752245055]
+position = Vector2(36, 1)
+rotation = 1.5707964
+texture = ExtResource("1_hhigv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=890446570]
+position = Vector2(11, 5)
+shape = SubResource("CircleShape2D_mb8n0")
+
+[node name="Timer" type="Timer" parent="." unique_id=1066876944]
+wait_time = 0.5
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=1772293920]
+one_shot = true
+
+[node name="laser_start_postion" type="Node2D" parent="." unique_id=363941031]
+
+[node name="Marker2D" type="Marker2D" parent="laser_start_postion" unique_id=402752255]
+position = Vector2(132, 20)
+
+[node name="Marker2D2" type="Marker2D" parent="laser_start_postion" unique_id=1234980744]
+position = Vector2(129, 11)
+
+[node name="Marker2D3" type="Marker2D" parent="laser_start_postion" unique_id=183720871]
+position = Vector2(129, 31)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=480468950]
+position = Vector2(4, 3)
+occluder = SubResource("OccluderPolygon2D_2rnrn")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

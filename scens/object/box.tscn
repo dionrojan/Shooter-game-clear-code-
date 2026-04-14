@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dsj2mpvui4vhx"]
+
+[ext_resource type="Texture2D" uid="uid://dcbldfrgc63gm" path="res://graphics/objects/Box.png" id="1_my8tm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obl1r"]
+size = Vector2(110, 154)
+
+[node name="box" type="StaticBody2D" unique_id=480727323]
+collision_layer = 4
+collision_mask = 11
+
+[node name="Boximage" type="Sprite2D" parent="." unique_id=794524896]
+rotation = 1.5707964
+scale = Vector2(0.44573644, 0.44573644)
+texture = ExtResource("1_my8tm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1547373953]
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_obl1r")

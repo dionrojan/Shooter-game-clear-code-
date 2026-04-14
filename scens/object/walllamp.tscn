@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bqykaw4h682cg"]
+
+[ext_resource type="Texture2D" uid="uid://bho3qkcput1k5" path="res://graphics/objects/wall_lamp.png" id="1_xu67t"]
+[ext_resource type="Texture2D" uid="uid://b34xtclrtfqxr" path="res://graphics/lights/textures/circle.png" id="2_5njol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cklq"]
+size = Vector2(713, 151)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xu67t"]
+polygon = PackedVector2Array(-390, -19, -355, -62, -289, -105, -160, -108, 64, -108, 297, -110, 330, -108, 385, -81, 440, -16, 455, -28, 391, -98, 338, -118, 174, -129, -273, -123, -309, -115, -358, -76, -399, -29)
+
+[node name="walllamp" type="StaticBody2D" unique_id=421436922]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1156889945]
+position = Vector2(23.5, -33.5)
+shape = SubResource("RectangleShape2D_3cklq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=672751728]
+position = Vector2(534, 127)
+texture = ExtResource("1_xu67t")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1541931856]
+energy = 1.7
+shadow_enabled = true
+shadow_filter_smooth = 11.4
+texture = ExtResource("2_5njol")
+texture_scale = 3.5
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=125101004]
+occluder = SubResource("OccluderPolygon2D_xu67t")

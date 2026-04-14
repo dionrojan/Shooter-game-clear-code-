@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cxjnqtx2rf38l"]
+
+[ext_resource type="Texture2D" uid="uid://brfahd2p8dbqn" path="res://graphics/projectiles/grenade.png" id="1_rxt4v"]
+[ext_resource type="Script" uid="uid://n8w5os1b2uct" path="res://scens/projectailes/granade.gd" id="1_yxc77"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jb4s4"]
+friction = 10.0
+bounce = 0.4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uq8bp"]
+radius = 22.0
+
+[node name="granade" type="RigidBody2D" unique_id=2095518788]
+collision_layer = 8
+collision_mask = 15
+physics_material_override = SubResource("PhysicsMaterial_jb4s4")
+gravity_scale = 0.0
+script = ExtResource("1_yxc77")
+speed = 300
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1909854242]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_rxt4v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=605896264]
+shape = SubResource("CircleShape2D_uq8bp")

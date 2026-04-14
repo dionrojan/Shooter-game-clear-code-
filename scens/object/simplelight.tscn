@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bant0rgwso141"]
+
+[ext_resource type="Texture2D" uid="uid://cf8aui00a2brg" path="res://graphics/objects/light.png" id="1_sik5c"]
+[ext_resource type="Texture2D" uid="uid://b34xtclrtfqxr" path="res://graphics/lights/textures/circle.png" id="2_xxc8q"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xxc8q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxc8q"]
+size = Vector2(188, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w7htd"]
+polygon = PackedVector2Array(-79.71428, 14.857145, -89.71428, 13.14286, -95.14285, 9.14286, -97.99999, 4.000004, -98.85714, -1.7142813, -97.428566, -5.428567, -95.428566, -8.5714245, -92.57143, -12.285709, -89.14285, -13.999995, -84.57143, -14.571424, -81.71428, -14.285709, -81.428566, -16.857138, -81.428566, -17.714281, -32.285713, -18.285711, 44.285713, -18, 77.14285, -18.285717, 80.28571, -17.714289, 80.57143, -15.14286, 87.428566, -15.14286, 91.14285, -12.571432, 94.57143, -9.428575, 97.99999, -3.4285755, 98.285706, 1.428567, 96.85714, 6.857138, 93.14285, 10.285709, 88.57143, 12.857139, 82.285706, 14.571424, 77.71428, 14.857138, 77.14285, 0.2857109, 73.71428, -8.285717, 67.71428, -12.000002, 9.999998, -11.999999, -65.14285, -12.571425, -73.99999, -7.714282, -76.57143, 4.2857175, -75.71428, 16.000002)
+
+[node name="simplelight" type="StaticBody2D" unique_id=2085923570]
+rotation = 1.5707964
+scale = Vector2(3.5, 3.5)
+physics_material_override = SubResource("PhysicsMaterial_xxc8q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1457489394]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_xxc8q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=738016893]
+texture = ExtResource("1_sik5c")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1788415890]
+energy = 1.7
+shadow_enabled = true
+shadow_filter_smooth = 7.6
+texture = ExtResource("2_xxc8q")
+texture_scale = 1.5
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=605203028]
+occluder = SubResource("OccluderPolygon2D_w7htd")

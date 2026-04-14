@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ce3lscgyw5beq"]
+
+[ext_resource type="Texture2D" uid="uid://b812sdjd5bqki" path="res://graphics/objects/bed.png" id="1_pv731"]
+[ext_resource type="Texture2D" uid="uid://bu8y0g26e67ms" path="res://graphics/objects/pillow_small.png" id="2_v5k3b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ck40w"]
+size = Vector2(416, 235)
+
+[node name="bed" type="StaticBody2D" unique_id=1714991880]
+collision_layer = 4
+collision_mask = 11
+
+[node name="Bed" type="Sprite2D" parent="." unique_id=998399697]
+position = Vector2(319, 185)
+scale = Vector2(0.66756755, 0.66756755)
+texture = ExtResource("1_pv731")
+
+[node name="PillowSmall" type="Sprite2D" parent="." unique_id=43230059]
+position = Vector2(489, 185.00002)
+scale = Vector2(0.7419355, 0.74193555)
+texture = ExtResource("2_v5k3b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1565367106]
+position = Vector2(319, 184.5)
+shape = SubResource("RectangleShape2D_ck40w")
