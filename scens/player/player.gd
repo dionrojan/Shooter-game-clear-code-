@@ -34,7 +34,7 @@ func _process(_delta: float) -> void:
 		print("shoot!!")
 		can_laser = false
 		laser_time.start()
-		laser_time.wait_time = .5
+		laser_time.wait_time = .52
 
 		#EMIT THE POSTION WE SELECTED
 		
