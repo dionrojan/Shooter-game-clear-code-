@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://b5eax3y8fckgn" path="res://graphics/ground/stone.png" id="13_h17eg"]
 [ext_resource type="PackedScene" uid="uid://c03cd2b2mp08h" path="res://scens/levels/house.tscn" id="14_0lxnf"]
 [ext_resource type="PackedScene" uid="uid://ca77svb012gys" path="res://scens/object/steamvent.tscn" id="15_ammoy"]
+[ext_resource type="PackedScene" uid="uid://do4pb14nl1rn4" path="res://scens/object/lightfananimation.tscn" id="16_ha7f5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0lxnf"]
 resource_name = "walls"
@@ -141,6 +142,10 @@ position = Vector2(352, -371)
 [node name="Stone" type="Sprite2D" parent="." unique_id=1715272690]
 position = Vector2(-1023, 2391)
 texture = ExtResource("13_h17eg")
+
+[node name="lightfananimation" parent="." unique_id=1476101751 instance=ExtResource("16_ha7f5")]
+position = Vector2(-3822, 1146)
+scale = Vector2(0.5, 0.5)
 
 [node name="player" parent="." unique_id=1343920378 instance=ExtResource("4_xvfwf")]
 position = Vector2(-1723, 890)
